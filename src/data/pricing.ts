@@ -6,7 +6,7 @@ const BASE = "https://links.lavendersuitepro.com/payment-link/";
 /** HighLevel (Stripe) checkout links per plan, billing and country. */
 export const CHECKOUT_LINKS: Record<string, Record<"usd" | "cad", Record<Billing, string>>> = {
   Essentials: {
-    usd: { monthly: BASE + "6afce9e121a48a3872d2704a", annual: BASE + "6afcea9021a48a3872d27057" },
+    usd: { monthly: BASE + "6a98bb71f9c8c807930bb966", annual: BASE + "6afcea9021a48a3872d27057" },
     cad: { monthly: BASE + "6ae8d59c5b49394de8f58dbc", annual: BASE + "6ae8d5ac00921ddbe8ee1286" },
   },
   Growth: {

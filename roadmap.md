@@ -56,4 +56,4 @@
 
 ## Promotion wrap-up
 - [x] Take down the Black Friday popup and its pricing/homepage trial wording
-- [ ] Point the US Essentials monthly button at the regular (non-trial) checkout once the link is supplied
+- [x] Point both Essentials monthly buttons at the regular (non-trial) checkouts
