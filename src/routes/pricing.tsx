@@ -1,5 +1,5 @@
 import { LOCALE_INFO, spell, useLocale } from "@/lib/locale";
-import { FREE_DESIGN_URL, checkoutLink, hasTrial } from "@/data/pricing";
+import { FREE_DESIGN_URL, checkoutLink } from "@/data/pricing";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
@@ -206,12 +206,7 @@ function Pricing() {
                 ))}
               </ul>
 
-              {hasTrial(plan.name, locale, billing) && (
-                <p className="mt-6 rounded-full border border-brand-glow/40 px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-wider text-brand-glow">
-                  Black Friday: 30-day free trial
-                </p>
-              )}
-              <div className={hasTrial(plan.name, locale, billing) ? "mt-4 space-y-3" : "mt-8 space-y-3"}>
+              <div className="mt-8 space-y-3">
                 <Button
                   asChild
                   size="lg"

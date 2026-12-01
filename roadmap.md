@@ -53,3 +53,7 @@
 - [x] Remove small-phone horizontal scroll caused by form buttons and stat numbers
 - [x] Swap the wordmark to Manrope SemiBold with tight tracking; drop flag emoji from the country pills
 - [x] Replace the outlined bud mark with the owner's solid lavender botanical emblem in nav, footer, phone menu, report popup and the tab icon
+
+## Promotion wrap-up
+- [x] Take down the Black Friday popup and its pricing/homepage trial wording
+- [ ] Point the US Essentials monthly button at the regular (non-trial) checkout once the link is supplied

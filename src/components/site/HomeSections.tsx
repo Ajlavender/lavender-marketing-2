@@ -6,7 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Reveal } from "@/components/site/Reveal";
 import { Section } from "@/components/site/sections";
 import { VisibilityReportPreview } from "@/components/site/VisibilityReportPreview";
-import { FREE_DESIGN_URL, checkoutLink, hasTrial } from "@/data/pricing";
+import { FREE_DESIGN_URL, checkoutLink } from "@/data/pricing";
 import { plans } from "@/data/pricing-plans";
 import { googleReviews } from "@/data/site";
 import { spell, useLocale } from "@/lib/locale";
@@ -349,9 +349,7 @@ export function HomePlans() {
         </h2>
       </div>
       <div className="mt-14 grid gap-6 lg:grid-cols-3">
-        {plans.map((plan, i) => {
-          const trial = hasTrial(plan.name, locale, "monthly");
-          return (
+        {plans.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 80}>
               <div className={`flex h-full flex-col rounded-3xl border p-8 ${plan.dark ? "border-transparent bg-nav-plum text-nav-plum-foreground" : "border-border bg-card"}`}>
                 <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${plan.dark ? "text-brand-glow" : "text-primary"}`}>{plan.stage}</p>
@@ -369,18 +367,12 @@ export function HomePlans() {
                     </li>
                   ))}
                 </ul>
-                {trial && (
-                  <p className="mt-6 rounded-full border border-brand-glow/40 px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-wider text-brand-glow">
-                    Black Friday: 30-day free trial
-                  </p>
-                )}
-                <Button asChild size="lg" variant={plan.dark ? "outline" : "default"} className={`${trial ? "mt-4" : "mt-8"} w-full rounded-full ${plan.dark ? "text-brand-deep hover:text-brand-deep" : ""}`}>
+                <Button asChild size="lg" variant={plan.dark ? "outline" : "default"} className={`mt-8 w-full rounded-full ${plan.dark ? "text-brand-deep hover:text-brand-deep" : ""}`}>
                   <a href={checkoutLink(plan.name, locale, "monthly") ?? FREE_DESIGN_URL}>Buy {plan.name} monthly</a>
                 </Button>
               </div>
             </Reveal>
-          );
-        })}
+          ))}
       </div>
       <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm font-semibold sm:flex-row sm:gap-8">
         <Link to="/pricing" hash="compare-plans" className="text-primary underline-offset-4 hover:underline">Not sure which fits? Compare plans</Link>
